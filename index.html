@@ -183,7 +183,7 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
     <button class="pick" id="pick" type="button" disabled>떨어진 초대장 줍기</button>
   </div>
   <svg class="wand" id="wand" viewBox="0 0 200 200" aria-hidden="true">
-    <defs><radialGradient id="tg"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe7a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>
+    <defs><filter id="tb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><filter id="tc" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tg"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe7a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>
       <linearGradient id="ws" x1="0" y1="-7" x2="0" y2="7" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9a6a42"/><stop offset=".45" stop-color="#6a4122"/><stop offset="1" stop-color="#2b170a"/></linearGradient>
       <radialGradient id="wk" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#6e4a2e"/><stop offset=".6" stop-color="#3d2413"/><stop offset="1" stop-color="#1d1008"/></radialGradient></defs>
     <g transform="translate(30 30) rotate(45)">
@@ -194,11 +194,10 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
       <path d="M165.5 -3.2h4.8M165.5 3.2h4.8" stroke="#a88f62" stroke-width=".5"/>
     </g>
     <g id="tip">
-      <circle class="halo" cx="30" cy="30" r="26" fill="url(#tg)"/>
-      <circle cx="30" cy="30" r="5" fill="#fffef4"/>
-      <path class="twk" d="M8 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff1bf"/>
-      <path class="twk" style="animation-delay:.4s" d="M52 6l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff1bf"/>
-      <path class="twk" style="animation-delay:.8s" d="M56 48l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff1bf"/>
+      <circle id="tipBloom" cx="30" cy="30" r="44" fill="url(#tg)" filter="url(#tb)" opacity=".7"/>
+      <circle id="tipCore" cx="30" cy="30" r="5" fill="#fffef4" filter="url(#tc)"/>
+      <circle id="tipHalo" cx="30" cy="30" r="24" fill="url(#tg)"/>
+      <circle id="tipHot" cx="30" cy="30" r="2.4" fill="#fff"/>
     </g>
   </svg>
 </div>
@@ -298,8 +297,8 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
     <div class="houses">
       <span><i class="ban" style="--y:80.4%"><img src="img/house-0.jpg" alt="" width="480" height="720" loading="lazy"><b>GRYFFINDOR</b></i>그리핀도르</span>
       <span><i class="ban" style="--y:80.1%"><img src="img/house-1.jpg" alt="" width="480" height="720" loading="lazy"><b>SLYTHERIN</b></i>슬리데린</span>
-      <span><i class="ban" style="--y:86.6%"><img src="img/house-2.jpg" alt="" width="480" height="720" loading="lazy"><b>RAVENCLAW</b></i>래번클로</span>
-      <span><i class="ban" style="--y:85%"><img src="img/house-3.jpg" alt="" width="480" height="720" loading="lazy"><b>HUFFLEPUFF</b></i>후플푸프</span>
+      <span><i class="ban" style="--y:85.4%"><img src="img/house-2.jpg" alt="" width="480" height="720" loading="lazy"><b>RAVENCLAW</b></i>래번클로</span>
+      <span><i class="ban" style="--y:84.8%"><img src="img/house-3.jpg" alt="" width="480" height="720" loading="lazy"><b>HUFFLEPUFF</b></i>후플푸프</span>
     </div>
     <div class="cta">
       <a class="btn" id="go" href="#">분류 설문 시작하기</a>
@@ -404,11 +403,33 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
       intro.style.setProperty('--gx', r.left + r.width / 2 + 'px');
       intro.style.setProperty('--gy', r.top + r.height / 2 + 'px');
       glow.classList.add('on');
+      flicker();
     }, 1200);
     later(() => { mapWrap.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { map.classList.add('in'); pick.classList.add('show'); })); }, 1900);
     later(() => { map.classList.add('open'); wand.classList.add('away'); }, 3000);
     later(() => map.classList.add('inked'), 3700);
     later(walk, 5400);
+  }
+  function flicker(){
+    const bloom = $('tipBloom'), halo = $('tipHalo'), core = $('tipCore'), hot = $('tipHot');
+    if (T < 1) return;
+    let f = 1, target = 1, next = 0, t0 = performance.now();
+    const tick = now => {
+      if (!intro.isConnected) return;
+      if (now > next) {
+        const r = Math.random();
+        target = r < .06 ? 1.35 + Math.random() * .2 : r < .12 ? .35 + Math.random() * .15 : .65 + Math.random() * .45;
+        next = now + 50 + Math.random() * (r < .12 ? 90 : 260);
+      }
+      f += (target - f) * (target > f ? .35 : .18);
+      const j = f + (Math.random() - .5) * .06;
+      bloom.setAttribute('r', (34 + 16 * j).toFixed(1)); bloom.setAttribute('opacity', Math.min(1, .3 + .5 * j).toFixed(2));
+      halo.setAttribute('r', (18 + 9 * j).toFixed(1)); halo.setAttribute('opacity', Math.min(1, .45 + .5 * j).toFixed(2));
+      core.setAttribute('r', (3.8 + 1.8 * j).toFixed(2)); hot.setAttribute('opacity', Math.min(1, .6 + .4 * j).toFixed(2));
+      if (now - t0 > 1400) { glow.classList.remove('on'); glow.style.opacity = Math.min(1, .3 + .4 * j).toFixed(3); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
   function walk(){
     const NS = 'http://www.w3.org/2000/svg', steps = $('steps'), tags = $('tags');
