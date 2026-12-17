@@ -31,7 +31,7 @@ body{background:#0b0d22;color:var(--ink);font:17px/1.7 "Nanum Myeongjo",serif;ov
 .candle::after{content:"";position:absolute;left:50%;top:-40px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle,#ffcf6b44,transparent 70%)}
 @keyframes float{50%{transform:translateY(-14px)}}
 .scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:64vh;pointer-events:none}
-main{position:relative;display:grid;place-items:center;min-height:100vh;padding:56px 16px 52vh}
+main{position:relative;display:grid;place-items:center;min-height:100vh;padding:124px 16px 52vh}
 .letter{position:relative;width:min(640px,100%);background:linear-gradient(160deg,var(--parch),#e8d5a8 60%,var(--parch2));border-radius:6px;padding:clamp(28px,6vw,56px) clamp(22px,6vw,60px) clamp(32px,6vw,56px);box-shadow:0 30px 80px #000a,inset 0 0 60px #b08a4a55}
 .letter::before{content:"";position:absolute;inset:12px;border:1px solid #9a7a4366;border-radius:3px;pointer-events:none}
 .crest{display:block;margin:0 auto 6px;width:72px;height:72px}
@@ -58,8 +58,8 @@ h2{font:800 19px/1.3 "Nanum Myeongjo",serif;margin:26px 0 12px}
 .sign{margin-top:28px;text-align:right}
 .sign em{display:block;font-style:normal;font-size:14px;color:#6b4e22}
 .sign strong{font-family:Cinzel,serif;font-size:18px}
-.seal{position:absolute;right:clamp(14px,4vw,30px);top:clamp(-30px,-4vw,-22px);width:78px;height:78px}
-.owl{position:absolute;left:clamp(-10px,-2vw,-30px);top:-58px;width:96px}
+.seal{position:absolute;right:clamp(10px,4vw,30px);top:clamp(-34px,-4vw,-24px);width:clamp(76px,20vw,92px);height:auto;transform:rotate(-8deg);filter:drop-shadow(0 4px 4px #0006) drop-shadow(0 1px 1px #0005)}
+.owl{position:absolute;left:clamp(-30px,-2vw,-10px);top:-118px;width:104px;height:auto;filter:drop-shadow(0 6px 6px #0007)}
 .sv h1{font-size:clamp(26px,5vw,36px);margin-bottom:8px}
 .bar{height:8px;border-radius:9px;background:#9a7a4333;margin:8px 0 22px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--wax);transition:width .3s}
@@ -75,7 +75,7 @@ label{display:block;font-weight:800;margin:14px 0 6px;color:#6b4e22}
 .ghost{min-height:44px;padding:8px 14px;border:0;background:none;color:#6b4e22;font:700 15px "Nanum Myeongjo",serif;cursor:pointer}
 .code{font:700 18px/1.5 "Nanum Myeongjo",serif;text-align:center;padding:16px;border:1.5px dashed #9a7a43;border-radius:10px;background:#fff8e8aa;word-break:break-all;user-select:all;margin:14px 0}
 .err{color:var(--wax);font-size:14px;min-height:1.4em;margin:8px 0 0}
-@media(max-width:520px){.houses{grid-template-columns:repeat(2,minmax(0,1fr))}.owl{width:72px;top:-44px;left:0}}
+@media(max-width:520px){.houses{grid-template-columns:repeat(2,minmax(0,1fr))}.owl{width:82px;top:-92px;left:-4px}}
 @media(prefers-reduced-motion:reduce){.sky::before,.candle,.cloud,.scene .boat,.scene .flk,.scene .falls path{animation:none}.btn{transition:none}}
 body.locked{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:50;background:#000;color:#f3e2b5;transition:opacity .9s;overflow:hidden}
@@ -84,7 +84,7 @@ body.locked{overflow:hidden}
 .intro.gone{opacity:0;pointer-events:none}
 .glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--gx,80%) var(--gy,75%),#fff8dcee 0,#ffd98a66 5vmin,#ffb44a22 26vmin,transparent 60vmin)}
 .glow.on{animation:flash 1.4s ease-out forwards}
-.dim{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--gx,80%) var(--gy,75%),#0000 0,#000a 45vmin,#000 100vmax)}
+.dim{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--gx,80%) var(--gy,75%),#0004 0,#000d 32vmin,#000 75vmin)}
 @keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:.6}}
 .spell{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:0 24px;text-align:center;opacity:0;animation:fadein 1.2s .7s forwards}
 .spell.out{animation:fadeout .5s forwards;pointer-events:none}
@@ -256,21 +256,8 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
 <div class="sky" id="sky" aria-hidden="true"></div>
 <main>
   <article class="letter">
-    <svg class="owl" viewBox="0 0 120 110" aria-hidden="true">
-      <path d="M8 60q20-30 40-18L36 70z" fill="#5b4632"/><path d="M112 60q-20-30-40-18l12 28z" fill="#5b4632"/>
-      <ellipse cx="60" cy="62" rx="26" ry="32" fill="#7a5e43"/><ellipse cx="60" cy="72" rx="16" ry="20" fill="#c9ad86"/>
-      <circle cx="50" cy="50" r="10" fill="#f6e7c4"/><circle cx="70" cy="50" r="10" fill="#f6e7c4"/>
-      <circle cx="50" cy="51" r="5" fill="#1c140c"/><circle cx="70" cy="51" r="5" fill="#1c140c"/>
-      <circle cx="40" cy="50" r="11" fill="none" stroke="#2b1d0e" stroke-width="2.4"/><circle cx="80" cy="50" r="11" fill="none" stroke="#2b1d0e" stroke-width="2.4"/>
-      <path d="M51 50h18" stroke="#2b1d0e" stroke-width="2.4"/>
-      <path d="M56 60l4 7 4-7z" fill="#d79a2c"/><path d="M40 32l6 10 6-8zM80 32l-6 10-6-8z" fill="#5b4632"/>
-      <rect x="62" y="88" width="34" height="22" rx="2" fill="#f1e4c3" transform="rotate(-12 79 99)"/><circle cx="80" cy="98" r="5" fill="#8e1b1f"/>
-    </svg>
-    <svg class="seal" viewBox="0 0 80 80" aria-hidden="true">
-      <path d="M40 4c6 0 8 5 13 6s10-2 13 3-1 9 1 14 7 8 5 13-7 6-8 11 2 10-3 13-9-1-14 1-7 7-13 7-8-5-13-6-10 2-13-3 1-9-1-14-7-8-5-13 7-6 8-11-2-10 3-13 9 1 14-1 7-7 13-7z" fill="#8e1b1f"/>
-      <circle cx="40" cy="40" r="22" fill="none" stroke="#5a0f12" stroke-width="2"/>
-      <text x="40" y="49" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="26" fill="#f0c9b0">D</text>
-    </svg>
+    <img class="owl" src="img/owl.webp" alt="" width="285" height="360">
+    <img class="seal" src="img/seal.webp" alt="" width="240" height="234">
     <svg class="crest" viewBox="0 0 72 72" aria-hidden="true">
       <path d="M36 4l26 9v20c0 18-12 29-26 35C22 62 10 51 10 33V13z" fill="#6b4e22"/>
       <path d="M36 9l21 7v17c0 15-10 24-21 29-11-5-21-14-21-29V16z" fill="#e8d5a8"/>
@@ -420,17 +407,17 @@ main.arrive .letter{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)}
       if (!intro.isConnected) return;
       if (now > next) {
         const r = Math.random();
-        target = r < .06 ? 1.35 + Math.random() * .2 : r < .12 ? .35 + Math.random() * .15 : .65 + Math.random() * .45;
-        next = now + 50 + Math.random() * (r < .12 ? 90 : 260);
+        target = r < .1 ? 1.4 + Math.random() * .3 : r < .26 ? .12 + Math.random() * .22 : .45 + Math.random() * .65;
+        next = now + 70 + Math.random() * (r < .26 ? 160 : 380);
       }
-      f += (target - f) * (target > f ? .35 : .18);
+      f += (target - f) * (target > f ? .4 : .22);
       const j = f + (Math.random() - .5) * .06;
       bloom.setAttribute('r', (34 + 16 * j).toFixed(1)); bloom.setAttribute('opacity', Math.min(1, .3 + .5 * j).toFixed(2));
       halo.setAttribute('r', (18 + 9 * j).toFixed(1)); halo.setAttribute('opacity', Math.min(1, .45 + .5 * j).toFixed(2));
       core.setAttribute('r', (3.8 + 1.8 * j).toFixed(2)); hot.setAttribute('opacity', Math.min(1, .6 + .4 * j).toFixed(2));
       const ramp = Math.min(1, (now - t0) / 1400);
-      dim.style.opacity = (ramp * Math.max(0, Math.min(.7, .74 - .66 * j))).toFixed(3);
-      if (now - t0 > 1400) { glow.classList.remove('on'); glow.style.opacity = Math.min(1, .2 + .6 * j).toFixed(3); }
+      dim.style.opacity = (ramp * Math.max(0, Math.min(.92, .95 - .88 * j))).toFixed(3);
+      if (now - t0 > 1400) { glow.classList.remove('on'); glow.style.opacity = Math.max(0, Math.min(1, .75 * j - .05)).toFixed(3); }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
